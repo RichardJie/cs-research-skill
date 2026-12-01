@@ -1,0 +1,71 @@
+name: tashan-research-skills
+display_name: Tashan Research Skills
+description: 面向科研场景的技能库：覆盖文献检索与证据核验、研究构思与实验设计、论文写作与科研绘图、PPT 与讲解视频、引用审查、长期协作记忆和工具测评。
+homepage: https://github.com/TashanGKD/tashan-research-skills
+license: MIT
+supported_by: Panshi AI4Science Ecosystem and Application Model Research Project
+authors:
+  - Qiao Han
+  - Zhu Xiaomo
+  - Yu-Yang Li
+  - Cai Anping
+  - Wang Rui
+  - Fang Zerui
+skills:
+  - id: find-science-skills
+    category: literature-evidence
+    entrypoint: skills/find-science-skills/SKILL.md
+  - id: giiisp-paper-search-apis
+    category: literature-evidence
+    entrypoint: skills/giiisp-paper-search-apis/SKILL.md
+  - id: sci-employee-deep-research
+    category: literature-evidence
+    entrypoint: skills/sci-employee-deep-research/SKILL.md
+  - id: thesis-audit-reviewer
+    category: literature-evidence
+    entrypoint: skills/thesis-audit-reviewer/SKILL.md
+  - id: scispark
+    category: research-ideation
+    entrypoint: skills/scispark/SKILL.md
+  - id: research-baseline-builder
+    category: research-ideation
+    entrypoint: skills/research-baseline-builder/SKILL.md
+  - id: experiment-design
+    category: research-ideation
+    entrypoint: skills/experiment-design/SKILL.md
+  - id: statistical-analysis
+    category: research-ideation
+    entrypoint: skills/statistical-analysis/SKILL.md
+  - id: scientific-humanization
+    category: research-expression
+    entrypoint: skills/scientific-humanization/SKILL.md
+  - id: academic-writing
+    category: research-expression
+    entrypoint: skills/academic-writing/SKILL.md
+  - id: giiisp-scientific-image-generation
+    category: research-expression
+    entrypoint: skills/giiisp-scientific-image-generation/SKILL.md
+  - id: visual-deck-builder
+    category: research-expression
+    entrypoint: skills/visual-deck-builder/SKILL.md
+  - id: manim-agent
+    category: research-expression
+    entrypoint: skills/manim-agent/SKILL.md
+  - id: practical-course-producer
+    category: research-expression
+    entrypoint: skills/practical-course-producer/SKILL.md
+  - id: papercheck
+    category: collaboration-memory
+    entrypoint: skills/papercheck/SKILL.md
+  - id: cognitive-profile
+    category: collaboration-memory
+    entrypoint: skills/cognitive-profile/SKILL.md
+  - id: world-threads-entry
+    category: collaboration-memory
+    entrypoint: skills/world-threads-entry/SKILL.md
+  - id: mcp-criticagent
+    category: tool-evaluation
+    entrypoint: skills/mcp-criticagent/SKILL.md
+  - id: skill-criticagent
+    category: tool-evaluation
+    entrypoint: skills/skill-criticagent/SKILL.md

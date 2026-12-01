@@ -1,0 +1,13 @@
+{
+  "name": "avoid-overkill",
+  "plugins": [
+    {
+      "name": "avoid-overkill",
+      "description": "减少 GPT-5.6 模型的防御性编程问题 — keep engineering lean and paper claims direct.",
+      "source": {
+        "source": "github",
+        "repo": "6Kmfi6HP/avoid-overkill"
+      }
+    }
+  ]
+}

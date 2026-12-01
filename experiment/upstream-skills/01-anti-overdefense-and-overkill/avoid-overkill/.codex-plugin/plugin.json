@@ -1,0 +1,36 @@
+{
+  "name": "avoid-overkill",
+  "version": "0.1.0",
+  "description": "减少 GPT-5.6 模型的防御性编程问题 — keep engineering and paper writing proportional to the outcome and the evidence: the smallest general solution, claim-centered prose.",
+  "author": {
+    "name": "6Kmfi6HP",
+    "url": "https://github.com/6Kmfi6HP"
+  },
+  "repository": "https://github.com/6Kmfi6HP/avoid-overkill",
+  "license": "MIT",
+  "keywords": [
+    "skill",
+    "codex",
+    "overengineering",
+    "scope-creep",
+    "academic-writing",
+    "ml-validation",
+    "minimalism"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Avoid Overkill",
+    "shortDescription": "减少 GPT-5.6 的防御性编程 — keep engineering lean and paper claims direct.",
+    "longDescription": "减少 GPT-5.6 模型（及同类 Coding Agent）的防御性编程问题：去除无依据的校验、回退、重试、兼容路径、抽象和范围蔓延；在论文写作中删除自我削弱、防御性表述。让改动与行文始终与结果和证据成比例。/ A compact skill that keeps coding, testing, ML validation, and academic writing proportional and evidence-grounded: smallest general solution, no speculative checks, silent fallbacks, scope creep, or self-weakening prose.",
+    "developerName": "6Kmfi6HP",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/6Kmfi6HP/avoid-overkill",
+    "defaultPrompt": [
+      "Use $avoid-overkill to keep this engineering or paper-writing task proportional, evidence-grounded, and claim-centered."
+    ]
+  }
+}

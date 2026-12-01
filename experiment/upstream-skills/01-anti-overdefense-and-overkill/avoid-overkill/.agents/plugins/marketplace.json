@@ -1,0 +1,21 @@
+{
+  "name": "avoid-overkill",
+  "interface": {
+    "displayName": "Avoid Overkill"
+  },
+  "plugins": [
+    {
+      "name": "avoid-overkill",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/6Kmfi6HP/avoid-overkill.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
