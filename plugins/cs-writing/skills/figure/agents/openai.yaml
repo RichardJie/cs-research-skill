@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Figure & Diagram Directory"
+  short_description: "Curated scientific figure, architecture diagram, and data visualization directory indexing jing1312/nature-figure-skill, 124 open-source plotting/diagram repositories, and journal/scholar/community guides."
+  default_prompt: "Use $figure to locate and apply an open-source scientific plotting skill, architecture diagram toolkit, or journal figure specification."

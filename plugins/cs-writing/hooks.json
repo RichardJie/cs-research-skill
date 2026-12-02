@@ -1,0 +1,17 @@
+{
+  "cs-writing-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command|call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/enforce-writing.cjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

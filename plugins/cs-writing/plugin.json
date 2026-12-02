@@ -1,0 +1,21 @@
+{
+  "name": "cs-writing",
+  "displayName": "CS Writing & De-AI Guard",
+  "version": "1.0.0",
+  "description": "CS academic writing, prose de-AI guard, press-conference paper framing, 14-slide presentation generator, and scientific figure suite with PreToolUse hooks.",
+  "author": {
+    "name": "RichardJie",
+    "url": "https://github.com/RichardJie"
+  },
+  "homepage": "https://github.com/RichardJie/cs-research-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RichardJie/cs-research-skill.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Rewrite this draft under paper-boundaries and strip Chinese and English AI buzzwords",
+    "Explain this equation with one small domain-native numerical example using plain",
+    "Create a 14-slide figure-dominant conference presentation deck from this paper PDF"
+  ]
+}

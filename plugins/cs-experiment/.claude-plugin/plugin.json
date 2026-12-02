@@ -1,0 +1,19 @@
+{
+  "name": "cs-experiment",
+  "version": "1.0.0",
+  "description": "Anti-defensive CS/ML experiment guard: PreToolUse hook and experiment skill blocking unsolicited k-fold cross-validation, premature multi-seed sweeps, and workspace virtualenvs.",
+  "author": {
+    "name": "RichardJie",
+    "url": "https://github.com/RichardJie"
+  },
+  "homepage": "https://github.com/RichardJie/cs-research-skill",
+  "repository": "https://github.com/RichardJie/cs-research-skill.git",
+  "license": "MIT",
+  "keywords": [
+    "cs-research",
+    "machine-learning",
+    "experiment-boundaries",
+    "pretooluse-hook",
+    "anti-overdefense"
+  ]
+}

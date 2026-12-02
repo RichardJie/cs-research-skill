@@ -1,0 +1,21 @@
+{
+  "name": "cs-experiment",
+  "displayName": "CS Experiment Guard",
+  "version": "1.0.0",
+  "description": "Anti-defensive CS/ML experiment guard: PreToolUse hook and always-on rules blocking unsolicited k-fold cross-validation, premature multi-seed sweeps, and workspace virtualenvs, bundled with the experiment boundaries skill.",
+  "author": {
+    "name": "RichardJie",
+    "url": "https://github.com/RichardJie"
+  },
+  "homepage": "https://github.com/RichardJie/cs-research-skill",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RichardJie/cs-research-skill.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run a single-seed pilot experiment on the pinned validation split and report metrics",
+    "Audit my experiment plan under the P0 evidence ladder and prune no-op ablations",
+    "Reproduce the baseline on the official train/val/test split with seed 42"
+  ]
+}

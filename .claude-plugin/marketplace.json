@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "cs-research-skill",
+  "version": "1.0.0",
+  "description": "Computer Science research plugins for anti-defensive ML experimentation (cs-experiment) and prose de-AI, concept walkthroughs, conference slides, and scientific figures (cs-writing).",
+  "owner": {
+    "name": "RichardJie",
+    "url": "https://github.com/RichardJie"
+  },
+  "plugins": [
+    {
+      "name": "cs-experiment",
+      "version": "1.0.0",
+      "description": "Anti-defensive CS/ML experiment guard: PreToolUse hook and always-on rules blocking unsolicited k-fold cross-validation, premature multi-seed sweeps, and workspace virtualenvs, bundled with the experiment boundaries skill.",
+      "author": {
+        "name": "RichardJie",
+        "url": "https://github.com/RichardJie"
+      },
+      "homepage": "https://github.com/RichardJie/cs-research-skill",
+      "repository": "https://github.com/RichardJie/cs-research-skill.git",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "cs-research",
+        "machine-learning",
+        "experiment-boundaries",
+        "pretooluse-hook",
+        "anti-overdefense"
+      ],
+      "source": "./plugins/cs-experiment"
+    },
+    {
+      "name": "cs-writing",
+      "version": "1.0.0",
+      "description": "CS academic writing, prose de-AI guard, press-conference paper framing, 14-slide presentation generator, and scientific figure suite with PreToolUse hooks.",
+      "author": {
+        "name": "RichardJie",
+        "url": "https://github.com/RichardJie"
+      },
+      "homepage": "https://github.com/RichardJie/cs-research-skill",
+      "repository": "https://github.com/RichardJie/cs-research-skill.git",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "cs-writing",
+        "de-ai",
+        "humanize",
+        "paper-boundaries",
+        "plain",
+        "academic-slides",
+        "scientific-figures"
+      ],
+      "source": "./plugins/cs-writing"
+    }
+  ]
+}

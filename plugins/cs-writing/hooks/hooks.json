@@ -1,0 +1,17 @@
+{
+  "description": "PreToolUse prose de-AI and paper-boundaries guard for Markdown/LaTeX documents, Feishu publishing, and git commits.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/enforce-writing.cjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "cs-experiment-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/enforce-experiment.cjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

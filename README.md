@@ -1,12 +1,36 @@
 # cs-research-skill
 
-Cross-harness Agent Skill suite for Computer Science research, organized into two top-level modules:
+Cross-harness Agent Skill and Plugin suite for Computer Science research, organized into two top-level skill modules and two standalone enforcement plugins:
 1. [`experiment/`](experiment/SKILL.md): anti-defensive ML/CS experimentation (`experiment-boundaries`: single holdout split by default, no unsolicited `k`-fold cross-validation, pilot-first single-seed runs before multi-seed confirmation, and zero reviewer-anxiety scope creep) paired with verbatim open-source research experiment skills and primary-source guides.
 2. [`writing-skill/`](writing-skill/SKILL.md): concept walkthroughs (`plain`), prose de-AI rewriting and press-conference paper framing (`humanize` with `:chinese`, `:english`, and `:paper-boundaries`), conference slide generation (`cs-report-ppt`), and scientific figure production (`figure`).
+3. [`plugins/`](.claude-plugin/marketplace.json): two independently toggleable plugins ([`plugins/cs-experiment/`](plugins/cs-experiment/README.md) and [`plugins/cs-writing/`](plugins/cs-writing/README.md)) bundling always-on `rules/AGENTS.md` policies, `< 15 ms` Node.js `PreToolUse` enforcement hooks, and self-contained skill copies for Google Antigravity and Claude Code.
 
 ```text
 cs-research-skill/
 ├── README.md
+├── .claude-plugin/
+│   └── marketplace.json                                    # Claude Code marketplace catalog (./plugins/cs-experiment, ./plugins/cs-writing)
+├── plugins/                                                # Standalone plugins with always-on rules & PreToolUse hooks (no root SKILL.md)
+│   ├── cs-experiment/                                      # Plugin 1: CS Experiment Guard (Antigravity + Claude Code)
+│   │   ├── plugin.json                                     # Antigravity plugin manifest
+│   │   ├── hooks.json                                      # Antigravity PreToolUse hook (run_command|write_file|edit_file)
+│   │   ├── .claude-plugin/plugin.json                      # Claude Code plugin manifest
+│   │   ├── hooks/hooks.json                                # Claude Code PreToolUse hook (Bash|Write|Edit|MultiEdit)
+│   │   ├── assets/logo.svg
+│   │   ├── rules/AGENTS.md                                 # Always-on anti-pedantic experiment rules
+│   │   ├── scripts/enforce-experiment.cjs                  # < 15 ms Node.js PreToolUse gate
+│   │   ├── skills/experiment/                              # Self-contained experiment skill bundle
+│   │   └── README.md
+│   └── cs-writing/                                         # Plugin 2: CS Writing & De-AI Guard (Antigravity + Claude Code)
+│       ├── plugin.json                                     # Antigravity plugin manifest
+│       ├── hooks.json                                      # Antigravity PreToolUse hook (write_file|edit_file|run_command|call_mcp_tool)
+│       ├── .claude-plugin/plugin.json                      # Claude Code plugin manifest
+│       ├── hooks/hooks.json                                # Claude Code PreToolUse hook (Write|Edit|MultiEdit|Bash)
+│       ├── assets/logo.svg
+│       ├── rules/AGENTS.md                                 # Always-on de-AI, paper-boundaries & figure rules
+│       ├── scripts/enforce-writing.cjs                     # < 15 ms Node.js PreToolUse prose & framing gate
+│       ├── skills/{plain,humanize,cs-report-ppt,figure}/   # Self-contained compact writing, slide & figure skills
+│       └── README.md
 ├── experiment/                                             # Module 1: Anti-defensive CS/ML experimentation + upstream library
 │   ├── SKILL.md                                            # Top-level router (:boundaries / :anti-overdefense / :pilot / :evidence-ladder)
 │   ├── experiment-boundaries.md                            # 实验边界原则 (anti-pedantic split, seed, ablation & scope rules)
@@ -52,7 +76,7 @@ cs-research-skill/
 
 ---
 
-## Top-Level Modules & Sub-Skills Overview
+## Top-Level Modules, Plugins & Sub-Skills Overview
 
 | Module / Sub-Skill | Entrypoint | Role | Typical Use |
 |:---|:---|:---|:---|
@@ -62,6 +86,13 @@ cs-research-skill/
 | **`writing-skill/humanize`** | [writing-skill/humanize/SKILL.md](writing-skill/humanize/SKILL.md) | Remove AI tone from prose, apply `paper-boundaries` framing, and index 74 open-source de-AI skills | `:chinese` ([chinese.md](writing-skill/humanize/chinese.md)) for Chinese de-AI; `:english` ([english.md](writing-skill/humanize/english.md)) for English de-slopping; `:paper-boundaries` ([paper-boundaries.md](writing-skill/humanize/paper-boundaries.md)) for press-conference framing |
 | **`writing-skill/cs-report-ppt`** | [writing-skill/cs-report-ppt/SKILL.md](writing-skill/cs-report-ppt/SKILL.md) | Conference paper presentation deck generator and 63-repo slide library | Transform paper PDFs into 14-slide figure-dominant 16:9 widescreen PPT decks with native OMML math and vision-in-the-loop QA |
 | **`writing-skill/figure`** | [writing-skill/figure/SKILL.md](writing-skill/figure/SKILL.md) | Scientific figure, architecture diagram, and dataviz directory | Index [`jing1312/nature-figure-skill`](writing-skill/figure/nature-figure-skill/README.md) ([`nature-figure`](writing-skill/figure/nature-figure-skill/skills/nature-figure/SKILL.md) `Python`/`R` workflow + FigureForge 83-panel SVG studio) and 124 upstream plotting/diagram skills |
+
+### Standalone Plugins (`plugins/`)
+
+| Plugin | Docs & Manifests | Always-On Rules & `PreToolUse` Hook | Bundled Skills |
+|:---|:---|:---|:---|
+| **`cs-experiment`** (`CS Experiment Guard`) | [README.md](plugins/cs-experiment/README.md) · [plugin.json](plugins/cs-experiment/plugin.json) · [hooks.json](plugins/cs-experiment/hooks.json) | [rules/AGENTS.md](plugins/cs-experiment/rules/AGENTS.md) + [enforce-experiment.cjs](plugins/cs-experiment/scripts/enforce-experiment.cjs): blocks unprompted `k`-fold CV, multi-seed sweeps, and workspace virtualenvs with user-prompt overrides | [experiment](plugins/cs-experiment/skills/experiment/SKILL.md) |
+| **`cs-writing`** (`CS Writing & De-AI Guard`) | [README.md](plugins/cs-writing/README.md) · [plugin.json](plugins/cs-writing/plugin.json) · [hooks.json](plugins/cs-writing/hooks.json) | [rules/AGENTS.md](plugins/cs-writing/rules/AGENTS.md) + [enforce-writing.cjs](plugins/cs-writing/scripts/enforce-writing.cjs): blocks Tier-1 Chinese/English AI buzzwords, negation-pivot false contrasts, prose double em-dashes, decorative emojis, Feishu `<callout emoji=...>`, and `.tex`/draft self-undermining phrases | [plain](plugins/cs-writing/skills/plain/SKILL.md) · [humanize](plugins/cs-writing/skills/humanize/SKILL.md) · [cs-report-ppt](plugins/cs-writing/skills/cs-report-ppt/SKILL.md) · [figure](plugins/cs-writing/skills/figure/SKILL.md) |
 
 ---
 
@@ -131,11 +162,49 @@ Full provenance is cataloged in [writing-skill/humanize/curated-guides/SOURCES_C
 > git clone -c core.longpaths=true https://github.com/RichardJie/cs-research-skill.git
 > ```
 
+### Plugin Installation (With Always-On Rules & `PreToolUse` Hooks)
+
+Install [`cs-experiment`](plugins/cs-experiment/README.md) and [`cs-writing`](plugins/cs-writing/README.md) as plugins when you want always-on `rules/AGENTS.md` policies and `< 15 ms` `PreToolUse` tool-call guards alongside the bundled skills.
+
+#### 1. Google Antigravity
+
+Option A: Copy either or both standalone plugin folders into `~/.gemini/config/plugins/`:
+
+```bash
+git clone -c core.longpaths=true https://github.com/RichardJie/cs-research-skill.git /tmp/cs-research-skill
+
+mkdir -p ~/.gemini/config/plugins
+cp -R /tmp/cs-research-skill/plugins/cs-experiment ~/.gemini/config/plugins/cs-experiment
+cp -R /tmp/cs-research-skill/plugins/cs-writing ~/.gemini/config/plugins/cs-writing
+```
+
+Option B: Zero-copy registration in `~/.gemini/config/plugins.json` pointing at the cloned repository `plugins/` directory:
+
+```json
+{
+  "entries": [
+    { "path": "/path/to/cs-research-skill/plugins" }
+  ]
+}
+```
+
+Both `cs-experiment` (`CS Experiment Guard`) and `cs-writing` (`CS Writing & De-AI Guard`) appear as separate entries in `Customizations` and can be toggled on or off independently without restarting.
+
+#### 2. Claude Code
+
+Register the repository catalog ([`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)) and install either or both plugins:
+
+```text
+/plugin marketplace add RichardJie/cs-research-skill
+/plugin install cs-experiment
+/plugin install cs-writing
+```
+
 ### MIRASIM
 
 1. Open **Plugins → Skill Pack → Install from GitHub**
 2. Enter the repo URL: `https://github.com/RichardJie/cs-research-skill`
-3. MIRASIM discovers every top-level subdirectory containing a `SKILL.md` (`experiment` and `writing-skill`) and installs each in `~/.mirasim/skills/<skill-name>/`.
+3. MIRASIM discovers every top-level subdirectory containing a `SKILL.md` (`experiment` and `writing-skill`; `plugins/` intentionally contains no root `SKILL.md`) and installs each in `~/.mirasim/skills/<skill-name>/`.
 
 | Command | Action |
 |:---|:---|
@@ -149,9 +218,9 @@ Full provenance is cataloged in [writing-skill/humanize/curated-guides/SOURCES_C
 | `/writing-skill :cs-report-ppt` | Create a 14-slide figure-dominant academic presentation deck from a paper PDF |
 | `/writing-skill :figure` | Route to `nature-figure-skill`, 124 upstream plotting/diagram skills, and journal figure guides |
 
-### Claude Code / OpenAI Codex / Google Antigravity
+### Standalone Skill Installation (Claude Code / OpenAI Codex / Google Antigravity)
 
-Install the two top-level module hubs (`experiment` and `writing-skill`), or also copy individual sub-skills under `writing-skill/` if you want direct top-level slash commands (`/plain`, `/humanize`, `/cs-report-ppt`, `/figure`):
+If you only want on-demand `SKILL.md` modules without always-on rules or `PreToolUse` hooks, copy the two top-level module hubs (`experiment` and `writing-skill`), or copy individual sub-skills under `writing-skill/` for direct top-level slash commands (`/plain`, `/humanize`, `/cs-report-ppt`, `/figure`):
 
 ```bash
 git clone -c core.longpaths=true https://github.com/RichardJie/cs-research-skill.git /tmp/cs-research-skill
@@ -173,5 +242,6 @@ cp -R /tmp/cs-research-skill/writing-skill/figure ~/.claude/skills/
 ## Repository Conventions
 
 1. Top-level modules (`experiment/`, `writing-skill/`) and standalone sub-skills each expose a `SKILL.md` entrypoint plus optional `agents/openai.yaml` UI metadata.
-2. MIRASIM parses `description` from each `SKILL.md` frontmatter using a single-line parser. Always write `description: "..."` on a single double-quoted line; never use YAML folded or block scalars (`>-` or `|`).
-3. Every vendored repository under `*/upstream-skills/` is a `.git`-stripped verbatim checkout of a permissively licensed open-source project pinned to its 40-character Commit SHA in the corresponding `curated-guides/SOURCES_CATALOG.md`, with any first-party operational rules explicitly labeled.
+2. Standalone plugins live under `plugins/` (`plugins/cs-experiment/`, `plugins/cs-writing/`) with [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) at the repository root, and `plugins/` has no root `SKILL.md` so MIRASIM top-level skill discovery sees only `experiment/` and `writing-skill/`.
+3. MIRASIM parses `description` from each `SKILL.md` frontmatter using a single-line parser. Always write `description: "..."` on a single double-quoted line; never use YAML folded or block scalars (`>-` or `|`).
+4. Every vendored repository under `*/upstream-skills/` is a `.git`-stripped verbatim checkout of a permissively licensed open-source project pinned to its 40-character Commit SHA in the corresponding `curated-guides/SOURCES_CATALOG.md`, with any first-party operational rules explicitly labeled.

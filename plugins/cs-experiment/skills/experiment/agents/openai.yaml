@@ -1,0 +1,4 @@
+interface:
+  display_name: "Experiment Boundaries"
+  short_description: "Stop pedantic ML experimentation: no unsolicited k-fold CV, premature multi-seed sweeps, or reviewer-anxiety scope creep"
+  default_prompt: "Use $experiment :boundaries to plan or run only the claim-bearing experiment without unsolicited k-fold CV, premature multi-seed sweeps, or extra hardening."

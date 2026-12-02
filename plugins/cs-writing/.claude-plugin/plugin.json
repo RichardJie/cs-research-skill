@@ -1,0 +1,21 @@
+{
+  "name": "cs-writing",
+  "version": "1.0.0",
+  "description": "CS academic writing, prose de-AI guard, press-conference paper framing, 14-slide presentation generator, and scientific figure suite with PreToolUse hooks.",
+  "author": {
+    "name": "RichardJie",
+    "url": "https://github.com/RichardJie"
+  },
+  "homepage": "https://github.com/RichardJie/cs-research-skill",
+  "repository": "https://github.com/RichardJie/cs-research-skill.git",
+  "license": "MIT",
+  "keywords": [
+    "cs-writing",
+    "de-ai",
+    "humanize",
+    "paper-boundaries",
+    "plain",
+    "academic-slides",
+    "scientific-figures"
+  ]
+}

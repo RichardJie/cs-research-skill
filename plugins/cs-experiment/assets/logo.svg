@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- ~10% outer transparent margin: 102x102 matte obsidian badge centered at (13, 13) -->
+  <rect x="13" y="13" width="102" height="102" rx="20" fill="#14181D" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Top terminal header bar -->
+  <path d="M14.5 35H113.5" stroke="#334155" stroke-width="2"/>
+  <circle cx="27" cy="24.5" r="3" fill="#F59E0B"/>
+  <circle cx="37" cy="24.5" r="3" fill="#10B981"/>
+  <rect x="78" y="21" width="24" height="7" rx="3.5" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+  <!-- Geometric Erlenmeyer lab flask inside terminal -->
+  <path d="M54 45H74M58 45V60L41 91C39.6 93.6 41.5 96.8 44.5 96.8H83.5C86.5 96.8 88.4 93.6 87 91L70 60V45" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Pinned single-holdout liquid level & single-seed indicator -->
+  <path d="M46.5 83H81.5L85.2 90C86.1 91.7 84.9 93.8 83 93.8H45C43.1 93.8 41.9 91.7 42.8 90L46.5 83Z" fill="#10B981"/>
+  <!-- Crisp terminal prompt chevron & single-seed dot -->
+  <path d="M27 56L34 62L27 68" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="73" r="3.5" fill="#F59E0B"/>
+</svg>
