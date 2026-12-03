@@ -1,4 +1,4 @@
 interface:
   display_name: "CS Writing Skill"
-  short_description: "Route CS concept explanation, prose de-AI & paper-boundaries, slide generation, and scientific figures"
-  default_prompt: "Use $writing-skill to explain concepts (:plain), revise prose (:humanize / :paper-boundaries), build slides (:cs-report-ppt), or create figures (:figure)."
+  short_description: "Route CS prose de-AI & paper-boundaries, slide generation, and scientific figures"
+  default_prompt: "Use $writing-skill to revise prose (:humanize / :chinese / :english / :paper-boundaries), build slides (:cs-report-ppt), or create figures (:figure)."

@@ -30,7 +30,8 @@ description: "Prevent defensive, pedantic CS/ML experimentation (no unsolicited 
 
 ## 关联模块
 
-- [`cs-writing`](https://github.com/RichardJie/cs-research-skill/tree/main/writing-skill)（同仓兄弟模块）：实验主表锁定并进入论文撰写阶段时，配合 `humanize :paper-boundaries`（论文叙事的发布会原则）、`plain`（具体数字讲清机制）、`cs-report-ppt` 与 `figure` 使用。
+- [`plain`](https://github.com/RichardJie/cs-research-skill/tree/main/plain)（同仓顶层兄弟模块）：讲解模型机制、公式推导或评测指标定义时，先定位理解断点，再用一组本领域小数字逐步走完整流程。
+- [`writing-skill`](https://github.com/RichardJie/cs-research-skill/tree/main/writing-skill) / [`cs-writing`](https://github.com/RichardJie/cs-research-skill/tree/main/plugins/cs-writing)（同仓写作模块与插件）：实验主表锁定并进入论文撰写阶段时，配合 `humanize :paper-boundaries`（论文叙事的发布会原则）、`:chinese` / `:english`（中英文去 AI 味）、`cs-report-ppt` 与 `figure` 使用。
 
 ---
 

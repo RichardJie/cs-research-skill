@@ -1,9 +1,10 @@
 # cs-research-skill
 
-Cross-harness Agent Skill and Plugin suite for Computer Science research, organized into two top-level skill modules and two standalone enforcement plugins:
+Cross-harness Agent Skill and Plugin suite for Computer Science research, organized into three top-level skill modules and two standalone enforcement plugins:
 1. [`experiment/`](experiment/SKILL.md): anti-defensive ML/CS experimentation (`experiment-boundaries`: single holdout split by default, no unsolicited `k`-fold cross-validation, pilot-first single-seed runs before multi-seed confirmation, and zero reviewer-anxiety scope creep) paired with verbatim open-source research experiment skills and primary-source guides.
-2. [`writing-skill/`](writing-skill/SKILL.md): concept walkthroughs (`plain`), prose de-AI rewriting and press-conference paper framing (`humanize` with `:chinese`, `:english`, and `:paper-boundaries`), conference slide generation (`cs-report-ppt`), and scientific figure production (`figure`).
-3. [`plugins/`](.claude-plugin/marketplace.json): two independently toggleable plugins ([`plugins/cs-experiment/`](plugins/cs-experiment/README.md) and [`plugins/cs-writing/`](plugins/cs-writing/README.md)) bundling always-on `rules/AGENTS.md` policies, `< 15 ms` Node.js `PreToolUse` enforcement hooks, and self-contained skill copies for Google Antigravity and Claude Code.
+2. [`plain/`](plain/SKILL.md): domain-native concept walkthroughs that locate the exact broken link in understanding, translate unavoidable terms into plain language, and step through one small numerical example without cross-domain analogies or skipped arithmetic.
+3. [`writing-skill/`](writing-skill/SKILL.md): prose de-AI rewriting and press-conference paper framing (`humanize` with `:chinese`, `:english`, and `:paper-boundaries`), conference slide generation (`cs-report-ppt`), and scientific figure production (`figure`).
+4. [`plugins/`](.claude-plugin/marketplace.json): two independently toggleable plugins ([`plugins/cs-experiment/`](plugins/cs-experiment/README.md) and [`plugins/cs-writing/`](plugins/cs-writing/README.md)) bundling always-on `rules/AGENTS.md` policies, `< 15 ms` Node.js `PreToolUse` enforcement hooks, and self-contained skill copies for Google Antigravity and Claude Code.
 
 ```text
 cs-research-skill/
@@ -44,12 +45,12 @@ cs-research-skill/
 │   │   ├── anti-overdefense-and-rigor-boundaries.md        # Verbatim community/repo rules on over-defense, seeds & split protocols
 │   │   └── karpathy-and-scholar-experiment-guides.md       # Karpathy recipe, Lipton & Steinhardt, Bouthillier et al., Pineau et al.
 │   └── agents/openai.yaml
-└── writing-skill/                                          # Module 2: CS explanation, writing, slides & scientific figures
-    ├── SKILL.md                                            # Top-level router (:plain / :humanize / :paper-boundaries / :ppt / :figure)
+├── plain/                                                  # Module 2: Domain-native numerical concept explanation
+│   ├── SKILL.md                                            # Worked numerical walkthrough rules, split list & 9 anti-patterns
+│   └── agents/openai.yaml
+└── writing-skill/                                          # Module 3: CS academic writing, slides & scientific figures
+    ├── SKILL.md                                            # Top-level router (:humanize / :chinese / :english / :paper-boundaries / :ppt / :figure)
     ├── agents/openai.yaml
-    ├── plain/                                              # Explanation technique: make hard concepts click with small numerical examples
-    │   ├── SKILL.md
-    │   └── agents/openai.yaml
     ├── humanize/                                           # Prose de-AI rewriting + paper-boundaries + open-source de-AI library
     │   ├── SKILL.md                                        # Hub router (:chinese / :english / :paper-boundaries) + taxonomic index
     │   ├── chinese.md                                      # :chinese track — 7-step surgery + Chinese AI patterns
@@ -81,8 +82,8 @@ cs-research-skill/
 | Module / Sub-Skill | Entrypoint | Role | Typical Use |
 |:---|:---|:---|:---|
 | **`experiment`** | [experiment/SKILL.md](experiment/SKILL.md) | Restrain pedantic AI experimentation and route verified ML experiment workflows | Enforce [experiment-boundaries.md](experiment/experiment-boundaries.md) (single holdout split, single-seed pilot first, alive-uncertainty gate, stop on target artifact) and route `:anti-overdefense`, `:pilot`, `:evidence-ladder` |
-| **`writing-skill`** | [writing-skill/SKILL.md](writing-skill/SKILL.md) | Unified router across all four academic writing, slide, and figure sub-skills | Route `:plain`, `:humanize`, `:chinese`, `:english`, `:paper-boundaries`, `:cs-report-ppt` (`:ppt`), and `:figure` |
-| **`writing-skill/plain`** | [writing-skill/plain/SKILL.md](writing-skill/plain/SKILL.md) | Explain difficult concepts clearly | Diagnose where understanding breaks, then walk one small domain-native numerical example step by step |
+| **`plain`** | [plain/SKILL.md](plain/SKILL.md) | Explain difficult concepts clearly | Diagnose where understanding breaks, then walk one small domain-native numerical example step by step |
+| **`writing-skill`** | [writing-skill/SKILL.md](writing-skill/SKILL.md) | Unified router across all three academic writing, slide, and figure sub-skills | Route `:humanize`, `:chinese`, `:english`, `:paper-boundaries`, `:cs-report-ppt` (`:ppt`), and `:figure` |
 | **`writing-skill/humanize`** | [writing-skill/humanize/SKILL.md](writing-skill/humanize/SKILL.md) | Remove AI tone from prose, apply `paper-boundaries` framing, and index 74 open-source de-AI skills | `:chinese` ([chinese.md](writing-skill/humanize/chinese.md)) for Chinese de-AI; `:english` ([english.md](writing-skill/humanize/english.md)) for English de-slopping; `:paper-boundaries` ([paper-boundaries.md](writing-skill/humanize/paper-boundaries.md)) for press-conference framing |
 | **`writing-skill/cs-report-ppt`** | [writing-skill/cs-report-ppt/SKILL.md](writing-skill/cs-report-ppt/SKILL.md) | Conference paper presentation deck generator and 63-repo slide library | Transform paper PDFs into 14-slide figure-dominant 16:9 widescreen PPT decks with native OMML math and vision-in-the-loop QA |
 | **`writing-skill/figure`** | [writing-skill/figure/SKILL.md](writing-skill/figure/SKILL.md) | Scientific figure, architecture diagram, and dataviz directory | Index [`jing1312/nature-figure-skill`](writing-skill/figure/nature-figure-skill/README.md) ([`nature-figure`](writing-skill/figure/nature-figure-skill/skills/nature-figure/SKILL.md) `Python`/`R` workflow + FigureForge 83-panel SVG studio) and 124 upstream plotting/diagram skills |
@@ -120,9 +121,18 @@ Commit-pinned provenance (GitHub URLs, 40-char Commit SHAs, permissive open-sour
 
 ---
 
-## Module 2: `writing-skill/` Sub-Modules & Open-Source Curation Taxonomy
+## Module 2: `plain/` Domain-Native Concept Explanation
 
-### 2.1 `writing-skill/humanize/` Tracks & Curated Literature
+[plain/SKILL.md](plain/SKILL.md) specifies a 7-step first-party explanation workflow for technical concepts, equations, and ML mechanisms:
+1. Diagnose the exact broken link in the user's current mental model while preserving every part that already holds.
+2. Translate unavoidable terms into plain language without defining jargon with new jargon.
+3. Step through one small domain-native numerical example from input to output with zero cross-domain analogies (no mountains, couriers, or thermometers) and zero skipped intermediate arithmetic, paired with an ML misconception split list and 9 anti-patterns.
+
+---
+
+## Module 3: `writing-skill/` Sub-Modules & Open-Source Curation Taxonomy
+
+### 3.1 `writing-skill/humanize/` Tracks & Curated Literature
 
 Full provenance is cataloged in [writing-skill/humanize/curated-guides/SOURCES_CATALOG.md](writing-skill/humanize/curated-guides/SOURCES_CATALOG.md) and indexed in [writing-skill/humanize/SKILL.md](writing-skill/humanize/SKILL.md):
 
@@ -133,14 +143,14 @@ Full provenance is cataloged in [writing-skill/humanize/curated-guides/SOURCES_C
 | **3. Genres** (Academic + `paper-boundaries` / Rebuttal / Tech Docs & `README` / Social / Email & Official Docs) | `04-genres-academic-tech-social/` (18 repos) | [by-genre-academic-tech-social.md](writing-skill/humanize/curated-guides/by-genre-academic-tech-social.md) · [paper-boundaries.md](writing-skill/humanize/paper-boundaries.md) |
 | **4. Visuals, Scientific Figures & UI** (`Midjourney` / `FLUX` / `SD` / Figure QA / Frontend Anti-Slop) | `05-visual-image-figure-and-ui/` (12 repos) | [by-visual-image-figure-ui.md](writing-skill/humanize/curated-guides/by-visual-image-figure-ui.md) |
 
-### 2.2 `writing-skill/cs-report-ppt/` Core Workflow & Slide Library
+### 3.2 `writing-skill/cs-report-ppt/` Core Workflow & Slide Library
 
 [writing-skill/cs-report-ppt/SKILL.md](writing-skill/cs-report-ppt/SKILL.md) pairs its 14-slide figure-dominant conference presentation workflow with 63 open-source presentation skills and scholar/university guides:
 - Core references and scripts: [spine_template.md](writing-skill/cs-report-ppt/references/spine_template.md), [typography_rules.md](writing-skill/cs-report-ppt/references/typography_rules.md), [omml_syntax_guide.md](writing-skill/cs-report-ppt/references/omml_syntax_guide.md), [architecture_diagrams.md](writing-skill/cs-report-ppt/references/architecture_diagrams.md), [marginal_annotations.md](writing-skill/cs-report-ppt/references/marginal_annotations.md), plus `writing-skill/cs-report-ppt/scripts/` (`build_deck.js`, `crop_figures.py`, `latex_to_omml.py`, `verify_deck.py`).
 - Categorized upstream skills (`writing-skill/cs-report-ppt/upstream-skills/`): `01-general-engines/`, `02-paper-to-slides-and-posters/`, `03-group-meeting-and-seminar/`, `04-defense-grant-and-speaking/`, and `05-disciplines-and-palettes/`.
 - Source-attributed guides (`writing-skill/cs-report-ppt/curated-guides/`): [SOURCES_CATALOG.md](writing-skill/cs-report-ppt/curated-guides/SOURCES_CATALOG.md) and 4 scenario/discipline/language/palette guides.
 
-### 2.3 `writing-skill/figure/` Integrated Suite & Plotting Library
+### 3.3 `writing-skill/figure/` Integrated Suite & Plotting Library
 
 [writing-skill/figure/SKILL.md](writing-skill/figure/SKILL.md) indexes [`jing1312/nature-figure-skill`](https://github.com/jing1312/nature-figure-skill) ([README.md](writing-skill/figure/nature-figure-skill/README.md), [LICENSE](writing-skill/figure/nature-figure-skill/LICENSE)), 124 deduplicated open-source plotting, diagramming, and visualization repositories under `writing-skill/figure/upstream-skills/`, and source-attributed guides in [writing-skill/figure/curated-guides/SOURCES_CATALOG.md](writing-skill/figure/curated-guides/SOURCES_CATALOG.md):
 
@@ -204,14 +214,14 @@ Register the repository catalog ([`.claude-plugin/marketplace.json`](.claude-plu
 
 1. Open **Plugins → Skill Pack → Install from GitHub**
 2. Enter the repo URL: `https://github.com/RichardJie/cs-research-skill`
-3. MIRASIM discovers every top-level subdirectory containing a `SKILL.md` (`experiment` and `writing-skill`; `plugins/` intentionally contains no root `SKILL.md`) and installs each in `~/.mirasim/skills/<skill-name>/`.
+3. MIRASIM discovers every top-level subdirectory containing a `SKILL.md` (`experiment`, `plain`, and `writing-skill`; `plugins/` intentionally contains no root `SKILL.md`) and installs each in `~/.mirasim/skills/<skill-name>/`.
 
 | Command | Action |
 |:---|:---|
 | `/experiment` | Run or plan CS/ML experiments under `experiment-boundaries` (single holdout, single-seed pilot first, zero defensive scope creep) |
 | `/experiment :pilot` | Fast subset/short-budget pilot check before full benchmark commitment |
 | `/experiment :evidence-ladder` | Staged `Cheap Pilot -> P0 Core Claim -> Supporting Ablation` execution |
-| `/writing-skill :plain` | Explain a concept with a small, domain-native numerical walkthrough |
+| `/plain` | Explain a concept with a small, domain-native numerical walkthrough |
 | `/writing-skill :chinese` | Chinese de-AI rewriting (7-step surgery and Chinese AI pattern scan) |
 | `/writing-skill :english` | English de-slopping (pattern catalog, direct-statement rules, em-dash ban) |
 | `/writing-skill :paper-boundaries` | Revise or restructure paper narrative under the press-conference principle (`发布会原则`) |
@@ -220,7 +230,7 @@ Register the repository catalog ([`.claude-plugin/marketplace.json`](.claude-plu
 
 ### Standalone Skill Installation (Claude Code / OpenAI Codex / Google Antigravity)
 
-If you only want on-demand `SKILL.md` modules without always-on rules or `PreToolUse` hooks, copy the two top-level module hubs (`experiment` and `writing-skill`), or copy individual sub-skills under `writing-skill/` for direct top-level slash commands (`/plain`, `/humanize`, `/cs-report-ppt`, `/figure`):
+If you only want on-demand `SKILL.md` modules without always-on rules or `PreToolUse` hooks, copy the three top-level skill modules (`experiment`, `plain`, and `writing-skill`), or copy individual sub-skills under `writing-skill/` for direct top-level slash commands (`/humanize`, `/cs-report-ppt`, `/figure`):
 
 ```bash
 git clone -c core.longpaths=true https://github.com/RichardJie/cs-research-skill.git /tmp/cs-research-skill
@@ -228,10 +238,10 @@ git clone -c core.longpaths=true https://github.com/RichardJie/cs-research-skill
 # Claude Code (~/.claude/skills/) — for Codex use ~/.codex/skills/, for Antigravity use ~/.gemini/config/skills/
 mkdir -p ~/.claude/skills
 cp -R /tmp/cs-research-skill/experiment ~/.claude/skills/
+cp -R /tmp/cs-research-skill/plain ~/.claude/skills/
 cp -R /tmp/cs-research-skill/writing-skill ~/.claude/skills/
 
 # Optional: direct standalone aliases for individual writing sub-skills
-cp -R /tmp/cs-research-skill/writing-skill/plain ~/.claude/skills/
 cp -R /tmp/cs-research-skill/writing-skill/humanize ~/.claude/skills/
 cp -R /tmp/cs-research-skill/writing-skill/cs-report-ppt ~/.claude/skills/
 cp -R /tmp/cs-research-skill/writing-skill/figure ~/.claude/skills/
@@ -241,7 +251,7 @@ cp -R /tmp/cs-research-skill/writing-skill/figure ~/.claude/skills/
 
 ## Repository Conventions
 
-1. Top-level modules (`experiment/`, `writing-skill/`) and standalone sub-skills each expose a `SKILL.md` entrypoint plus optional `agents/openai.yaml` UI metadata.
-2. Standalone plugins live under `plugins/` (`plugins/cs-experiment/`, `plugins/cs-writing/`) with [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) at the repository root, and `plugins/` has no root `SKILL.md` so MIRASIM top-level skill discovery sees only `experiment/` and `writing-skill/`.
+1. Top-level modules (`experiment/`, `plain/`, `writing-skill/`) and standalone sub-skills each expose a `SKILL.md` entrypoint plus optional `agents/openai.yaml` UI metadata.
+2. Standalone plugins live under `plugins/` (`plugins/cs-experiment/`, `plugins/cs-writing/`) with [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) at the repository root, and `plugins/` has no root `SKILL.md` so MIRASIM top-level skill discovery sees only `experiment/`, `plain/`, and `writing-skill/`.
 3. MIRASIM parses `description` from each `SKILL.md` frontmatter using a single-line parser. Always write `description: "..."` on a single double-quoted line; never use YAML folded or block scalars (`>-` or `|`).
 4. Every vendored repository under `*/upstream-skills/` is a `.git`-stripped verbatim checkout of a permissively licensed open-source project pinned to its 40-character Commit SHA in the corresponding `curated-guides/SOURCES_CATALOG.md`, with any first-party operational rules explicitly labeled.

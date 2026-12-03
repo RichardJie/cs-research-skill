@@ -103,7 +103,7 @@
 
 ## Part III: Explicit First-Party Operational Attestation for `../experiment-boundaries.md`
 
-Following the strict provenance standard of `RichardJie/cs-research-skill` (companion to first-party [`../../writing-skill/plain/SKILL.md`](../../writing-skill/plain/SKILL.md) and upstream-derived [`../../writing-skill/humanize/paper-boundaries.md`](../../writing-skill/humanize/paper-boundaries.md)), this section records the exact boundary between verbatim upstream open-source protocols and first-party operational rules in [`../experiment-boundaries.md`](../experiment-boundaries.md):
+Following the strict provenance standard of `RichardJie/cs-research-skill` (companion to first-party [`../../plain/SKILL.md`](../../plain/SKILL.md) and upstream-derived [`../../writing-skill/humanize/paper-boundaries.md`](../../writing-skill/humanize/paper-boundaries.md)), this section records the exact boundary between verbatim upstream open-source protocols and first-party operational rules in [`../experiment-boundaries.md`](../experiment-boundaries.md):
 
 | Section in `../experiment-boundaries.md` | Provenance Classification | Upstream Open-Source Grounding vs. First-Party Addition |
 |:---|:---|:---|
